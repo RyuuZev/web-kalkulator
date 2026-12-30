@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Numera — Minimal Dark Calculator</title>
+  <meta name="description" content="A fast, keyboard-ready web calculator with a calm dark interface. Basic math, percentages, and locally saved history.">
+  <meta name="theme-color" content="#121316">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="grid-dots"></div>
+    <span class="orb orb--lg"></span>
+    <span class="orb orb--md"></span>
+    <span class="orb orb--sm"></span>
+    <svg class="ribbon" viewBox="0 0 1200 420" fill="none" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+          <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.10"/>
+          <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M-40 330C180 210 330 380 560 280C790 180 860 60 1060 120C1140 144 1200 190 1260 220" stroke="url(#ribbonGrad)" stroke-width="1.5"/>
+      <path d="M-40 372C200 252 350 424 600 320C850 216 920 110 1120 168C1200 192 1240 226 1270 248" stroke="url(#ribbonGrad)" stroke-width="38" stroke-opacity="0.35"/>
+    </svg>
+  </div>
+
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#main" aria-label="Numera home">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">Numera</span>
+      </a>
+
+      <nav class="topbar__nav" aria-label="Primary">
+        <span class="topbar__meta">Standard mode</span>
+        <button class="btn btn--ghost" type="button" data-history-open aria-haspopup="dialog" aria-controls="historyDrawer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5"/>
+            <path d="M12 7.5V12l3 1.8"/>
+          </svg>
+          <span class="btn__label">History</span>
+          <span class="badge" id="historyCount" aria-hidden="true">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="hero" id="main">
+      <section class="intro" aria-labelledby="heroTitle">
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Web calculator</p>
+        <h1 id="heroTitle">Numbers,<br>without the noise.</h1>
+        <p class="lede">A fast, keyboard-ready calculator with a calm dark interface. Basic math, percentages, and a history that stays where you left it.</p>
+
+        <ul class="hints" aria-label="Keyboard shortcuts">
+          <li><kbd>0–9</kbd><span>digits</span></li>
+          <li><kbd>+ − × ÷</kbd><span>operators</span></li>
+          <li><kbd>Enter</kbd><span>equals</span></li>
+          <li><kbd>Esc</kbd><span>all clear</span></li>
+          <li><kbd>⌫</kbd><span>delete</span></li>
+        </ul>
+      </section>
+
+      <section class="calc-wrap" aria-label="Calculator">
+        <div class="calc">
+          <div class="calc__head">
+            <span class="calc__mode">Standard</span>
+            <button class="icon-btn" type="button" data-history-open aria-haspopup="dialog" aria-controls="historyDrawer" aria-label="Open history">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5"/>
+                <path d="M12 7.5V12l3 1.8"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="calc__display" aria-live="polite" aria-atomic="true">
+            <div class="display__expr" id="expression"></div>
+            <output class="display__value" id="display">0</output>
+          </div>
+
+          <div class="keys" id="keys">
+            <button class="key key--fn" type="button" data-action="percent" aria-label="Percent" aria-keyshortcuts="%">%</button>
+            <button class="key key--fn" type="button" data-action="clear-all" aria-label="All clear" aria-keyshortcuts="Escape">AC</button>
+            <button class="key key--fn" type="button" data-action="clear-entry" aria-label="Clear entry" aria-keyshortcuts="Delete">C</button>
+            <button class="key key--fn" type="button" data-action="backspace" aria-label="Backspace" aria-keyshortcuts="Backspace">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 5H9.5L3.5 12l6 7H20a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1Z"/>
+                <path d="m12.5 9.5 5 5m0-5-5 5"/>
+              </svg>
+            </button>
+
+            <button class="key" type="button" data-action="digit" data-value="7">7</button>
+            <button class="key" type="button" data-action="digit" data-value="8">8</button>
+            <button class="key" type="button" data-action="digit" data-value="9">9</button>
+            <button class="key key--op" type="button" data-action="operator" data-op="/" aria-label="Divide">÷</button>
+
+            <button class="key" type="button" data-action="digit" data-value="4">4</button>
+            <button class="key" type="button" data-action="digit" data-value="5">5</button>
+            <button class="key" type="button" data-action="digit" data-value="6">6</button>
+            <button class="key key--op" type="button" data-action="operator" data-op="*" aria-label="Multiply">×</button>
+
+            <button class="key" type="button" data-action="digit" data-value="1">1</button>
+            <button class="key" type="button" data-action="digit" data-value="2">2</button>
+            <button class="key" type="button" data-action="digit" data-value="3">3</button>
+            <button class="key key--op" type="button" data-action="operator" data-op="-" aria-label="Subtract">−</button>
+
+            <button class="key key--fn" type="button" data-action="sign" aria-label="Toggle sign">+/−</button>
+            <button class="key" type="button" data-action="digit" data-value="0">0</button>
+            <button class="key" type="button" data-action="decimal" aria-label="Decimal point">.</button>
+            <button class="key key--op" type="button" data-action="operator" data-op="+" aria-label="Add">+</button>
+
+            <button class="key key--equals" type="button" data-action="equals" aria-label="Equals" aria-keyshortcuts="Enter">=</button>
+          </div>
+        </div>
+        <p class="calc__foot">History is stored locally on this device.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Numera · Minimal calculator</span>
+      <span>HTML, CSS &amp; vanilla JavaScript</span>
+    </footer>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="drawer" id="historyDrawer" role="dialog" aria-modal="true" aria-labelledby="historyTitle" aria-describedby="historySub" aria-hidden="true">
+    <header class="drawer__head">
+      <div>
+        <h2 id="historyTitle">History</h2>
+        <p class="drawer__sub" id="historySub">Your recent calculations</p>
+      </div>
+      <button class="icon-btn" type="button" id="historyClose" aria-label="Close history">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="drawer__body">
+      <ul class="history" id="historyList"></ul>
+      <div class="history-empty" id="historyEmpty">
+        <span class="history-empty__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8.5"/>
+            <path d="M12 7.5V12l3 1.8"/>
+          </svg>
+        </span>
+        <p>No calculations yet.</p>
+        <span>Results will appear here as you go.</span>
+      </div>
+    </div>
+
+    <footer class="drawer__foot">
+      <button class="btn btn--outline" type="button" id="historyClear">Clear history</button>
+    </footer>
+  </aside>
+
+  <p class="sr-only" id="historyStatus" role="status" aria-live="polite"></p>
+
+  <script src="app.js"></script>
+</body>
+</html>
